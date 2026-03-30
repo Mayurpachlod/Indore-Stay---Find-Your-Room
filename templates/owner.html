@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🏠 Owner Dashboard</h2>
+        <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+    </div>
+
+    <div class="card p-4 shadow-sm mb-5 border-primary">
+        <h4 class="text-primary mb-3">Add New Property</h4>
+        <form action="/add-room" method="POST" enctype="multipart/form-data" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" name="property_name" class="form-control" placeholder="Property Name" required>
+            </div>
+            <div class="col-md-2">
+                <input type="text" name="area" class="form-control" placeholder="Area" required>
+            </div>
+            <div class="col-md-2">
+                <select name="property_type" class="form-select">
+                    <option value="Hostel">Hostel</option>
+                    <option value="PG">PG</option>
+                    <option value="Room">Room</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="size" class="form-select">
+                    <option value="1BHK">1BHK</option>
+                    <option value="2BHK">2BHK</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="number" name="price" class="form-control" placeholder="Monthly Rent (₹)" required>
+            </div>
+            <div class="col-md-9">
+                <input type="text" name="map_link" class="form-control" placeholder="Google Maps Embed Link">
+            </div>
+            <div class="col-md-3">
+                <input type="file" name="image" class="form-control" accept="image/*" required>
+            </div>
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-success w-100">Publish Property</button>
+            </div>
+        </form>
+    </div>
+
+    <h4>My Published Properties</h4>
+    <div class="card shadow-sm border-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Area</th>
+                    <th>Type</th>
+                    <th>Size</th>
+                    <th>Rent</th>
+                    <th>Status</th> 
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rooms %}
+                <tr>
+                    <td>{{ r.property_name }}</td>
+                    <td>{{ r.area }}</td>
+                    <td>{{ r.property_type }}</td>
+                    <td>{{ r.size }}</td>
+                    <td>₹{{ r.price }}</td>
+                    <td>
+                {% if r.is_booked %}
+                    <span class="badge bg-danger">Booked</span>
+                {% else %}
+                    <span class="badge bg-success">Available</span>
+                {% endif %}
+            </td>
+                    <td>
+                        <a href="/edit-room/{{ r.id }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="/delete-room/{{ r.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Remove</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No properties published yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-4">
+        <a href="/" class="btn btn-secondary">Back to Home Page</a>
+    </div>
+</div>
+
+</body>
+</html>
